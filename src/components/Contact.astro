@@ -24,7 +24,18 @@ const steps = [
     <div class="contact-copy" data-reveal>
       <p class="eyebrow dotted">Start a project</p><h2 id="contact-heading">Tell us about the business. <em>We'll bring the plan.</em></h2>
       <p class="lead">{bookingUrl ? 'Prepare your project brief, then book a free 30-minute call through our calendar. No commitment.' : enquiryEndpoint ? 'Put your project details in one place, review your brief, then send it to us. Nothing is sent until you choose.' : site.email ? 'Put your project details in one place, then choose to email your brief to us. You review everything before sending.' : 'Put your project details in one place. Review your brief and download a copy to keep. Your details stay in this browser until you choose to share the file.'}</p>
-      <div class="contact-host"><span class="host-initials" aria-hidden="true">TS</span><div><span class="eyebrow">Project contact</span><strong>{site.founder}</strong><span>{site.name}</span></div></div>
+      <div class="contact-host">
+        <div class="host-banner" aria-hidden="true"></div>
+        <div class="host-main">
+          <span class="host-initials" aria-hidden="true">TS</span>
+          <div class="host-id"><span class="eyebrow">Project contact</span><strong>{site.founder}</strong><span>Founder, {site.name}</span></div>
+        </div>
+        <dl class="host-facts">
+          <div><dt>Based in</dt><dd>Sarajevo, BiH</dd></div>
+          <div><dt>Works with</dt><dd>US &amp; Europe</dd></div>
+          <div><dt>Builds</dt><dd>Sites &amp; back offices</dd></div>
+        </dl>
+      </div>
       <ol class="contact-steps">{steps.map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{step.title}</strong><p>{step.description}</p></div></li>)}</ol>
       {site.email && <p class="email-fallback">Rather write? <a href={`mailto:${site.email}`}>{site.email}</a></p>}
     </div>

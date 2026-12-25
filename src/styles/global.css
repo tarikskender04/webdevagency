@@ -338,12 +338,17 @@ em, .serif { font-family: var(--font-serif); font-style: italic; font-weight: 40
 .contact-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .contact-copy { display: flex; flex-direction: column; gap: 32px; padding-top: 8px; }
 .contact-copy h2 { max-width: 13ch; }
-.contact-host { display: flex; align-items: center; gap: 16px; }
-.host-initials { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--vapor); color: var(--deep); font: 400 22px var(--font-serif); }
-.contact-host > div { display: flex; flex-direction: column; gap: 4px; }
-.contact-host .eyebrow { font-size: 10.5px; }
-.contact-host strong { font-size: 17px; font-weight: 600; }
-.contact-host > div > span:last-child { font-size: 14px; color: var(--slate); }
+.contact-host { position: relative; overflow: hidden; max-width: 460px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--paper); box-shadow: var(--e-1); }
+.host-banner { height: 52px; background: var(--grad-aurora); }
+.host-main { display: flex; align-items: flex-start; gap: 14px; padding: 0 20px; margin-top: -28px; }
+.host-initials { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--vapor); color: var(--deep); font: 400 22px var(--font-serif); box-shadow: 0 0 0 4px var(--paper), var(--e-1); }
+.host-id { display: flex; flex-direction: column; gap: 2px; padding-top: 32px; min-width: 0; }
+.host-id .eyebrow { font-size: 10.5px; }
+.host-id strong { font-size: 17px; font-weight: 600; }
+.host-id > span:last-child { font-size: 14px; color: var(--slate); }
+.host-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; margin: 14px 0 0; padding: 12px 20px; border-top: 1px solid var(--line-soft); background: var(--mist-2); }
+.host-facts dt { font: var(--t-label); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate-2); }
+.host-facts dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; }
 .contact-steps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .contact-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
 .contact-steps li > span { padding-top: 2px; font: 12.5px var(--font-mono); color: var(--deep); }
