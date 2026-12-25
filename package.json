@@ -18,7 +18,8 @@
     "asset:work": "node scripts/render-work-cards.ts",
     "design:sync": "python3 scripts/sync_design.py",
     "design:status": "python3 scripts/sync_design.py --status",
-    "lupo:downloads": "node scripts/lupo-downloads.mjs"
+    "lupo:downloads": "node scripts/lupo-downloads.mjs",
+    "lupo:feedback": "node scripts/lupo-feedback.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.3.4",

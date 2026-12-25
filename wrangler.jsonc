@@ -7,5 +7,6 @@
   "observability": { "enabled": true },
   // Records Lupo downloads (/lupo/download/), one row each, kept until deleted. The schema is in migrations/; apply it with
   // `npx wrangler d1 migrations apply prodigy-stdio --remote` (or --local). Read the numbers with npm run lupo:downloads.
+  // Also Lupo ratings (/lupo/feedback/); read those with npm run lupo:feedback.
   "d1_databases": [{ "binding": "DB", "database_name": "prodigy-stdio", "database_id": "23637906-8954-4cda-ac90-4146b1634e59" }]
 }

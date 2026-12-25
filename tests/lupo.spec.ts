@@ -105,6 +105,26 @@ test('the hero download count comes from stats.json, and the line is empty when 
   }
 });
 
+test('feedback accepts only well-formed messages from the app', async ({ request, baseURL }) => {
+  const endpoint = '/lupo/feedback/';
+  const valid = { id: '0b9f6c1e-5a43-4c0e-9d52-3f1f6f1f0a11', rating: 5, message: 'Arrows are great.', email: '', quotable: false, version: '0.1.4', system: '27.2.0' };
+  const post = (data: unknown, headers: Record<string, string> = {}) => request.post(endpoint, { data, headers });
+  expect((await request.get(endpoint)).status()).toBe(405);
+  expect((await post(valid, { origin: 'https://elsewhere.example' })).status()).toBe(403);
+  expect((await request.post(endpoint, { data: 'rating=5', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: baseURL! } })).status()).toBe(415);
+  expect((await post({ ...valid, message: 'x'.repeat(30_000) })).status()).toBe(413);
+  for (const broken of [
+    { rating: 6 }, { rating: 4.5 }, { rating: '5' }, { rating: null, message: '  ' }, { message: 'x'.repeat(4001) },
+    { email: 'not-an-email' }, { quotable: 'yes' }, { id: 'one' }, { version: '0.1.4\nBcc: someone' }, { system: undefined },
+  ]) expect((await post({ ...valid, ...broken })).status(), JSON.stringify(broken)).toBe(400);
+  // Without RESEND_API_KEY it says so instead of pretending to deliver.
+  for (const complete of [valid, { ...valid, rating: null }, { ...valid, message: '' }]) {
+    const unconfigured = await post(complete);
+    expect(unconfigured.status()).toBe(503);
+    expect(unconfigured.headers()['cache-control']).toBe('no-store');
+  }
+});
+
 test('updates.json is served as JSON with the fields installed apps read', async ({ request }) => {
   const response = await request.get('/lupo/updates.json');
   expect(response.ok()).toBe(true);

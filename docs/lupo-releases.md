@@ -44,6 +44,32 @@ installed copy of Lupo: once published, don't rename, move or remove a field.
 The committed file is a placeholder until the first real release: `sha256` is empty, and the
 zip and DMG don't exist yet.
 
+## Feedback
+
+Lupo's Send Feedback window (from 0.1.4) posts JSON to `/lupo/feedback/`. Like the feed, this is a
+contract with installed copies: keep the path, and only add optional fields.
+
+```json
+{
+  "id": "0b9f6c1e-5a43-4c0e-9d52-3f1f6f1f0a11",
+  "rating": 5,
+  "message": "Arrows are great.",
+  "email": "",
+  "quotable": false,
+  "version": "0.1.4",
+  "system": "27.2.0"
+}
+```
+
+- `rating` is 1 to 5 or null; it needs a rating or a message. `id` is random per message, so a retry
+  isn't delivered or counted twice.
+- 200 means delivered. Anything else, and Lupo keeps the text and offers to send it as an email.
+- The message goes to the studio inbox through Resend (`RESEND_API_KEY`, as for project briefs). D1
+  keeps only the rating, the version and the time: `npm run lupo:feedback`.
+- At most 40 a day are accepted, so feedback can't use up the email allowance project briefs need.
+- **Before the first deploy**, create its table:
+  `npx wrangler d1 migrations apply prodigy-stdio --remote`. Without it every message gets a 503.
+
 ## Keep in mind
 
 - **Sign every release with the same identity** ("Live Context Dev"). macOS ties the Microphone and
