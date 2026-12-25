@@ -1,17 +1,37 @@
 {
-  "version": "0.1.3",
-  "build": 4,
-  "date": "2026-10-26",
+  "version": "0.1.4",
+  "build": 5,
+  "date": "2026-12-25",
   "minimumSystem": "26.0",
-  "url": "https://prodigystdio.com/lupo/releases/Lupo-0.1.3.zip",
-  "sha256": "0ab78ef274c353f975d7ad6903ad1ab936fb4c73e8dc24498b24911d897a0d2c",
+  "url": "https://prodigystdio.com/lupo/releases/Lupo-0.1.4.zip",
+  "sha256": "f8a2dc0e536c08eae0dbd57e0470aec12e7d4c97a4cc9d612f02887a90e5e37e",
   "notes": [
-    "See what Lupo needs: A new Permissions… window in the menu bar lists Screen Recording, the microphone and the speech model, says which are missing, and has a button that fixes each one. The tour now starts with it.",
-    "Know what a starting session is waiting for: Instead of \"Preparing…\", Lupo says whether it's waiting for the microphone prompt or downloading the speech model, and how far along it is. On a Personal Hotspot, where that download can stall, it says so. You can cancel, or type your notes instead.",
-    "The tour no longer hides macOS's permission prompts: Prompts could open underneath the tour's dimmed screen and leave Lupo unresponsive."
+    "Tell us what you think: Send Feedback… in the menu takes a rating, a message or both, and comes straight to us. Thank you for using Lupo: what you tell us decides what we fix next.",
+    "Sessions can't get lost: Lupo saves as you go. If it closes or crashes before Done, the session is in Session History the next time you open it, and quitting while recording asks first.",
+    "Messages you can read: What to do after Done is no longer cut off in the panel.",
+    "The panel comes to you: It opens on the screen your pointer is on, and checks that it's still there when you switch between fullscreen apps.",
+    "Changing microphones: Connecting or removing headphones mid-session no longer stops Lupo from hearing you. If it can't hear you, it says so.",
+    "A full disk: One screenshot that can't be saved no longer takes the whole session with it.",
+    "Removed means removed: Words you remove from the timeline are now silenced in the session's audio recording too.",
+    "Removing a line no longer deletes a note you typed on a capture while you were talking."
   ],
-  "notesMarkdown": "## Improved\n- **See what Lupo needs** A new Permissions… window in the menu bar lists Screen Recording, the microphone and the speech model, says which are missing, and has a button that fixes each one. The tour now starts with it.\n- **Know what a starting session is waiting for** Instead of \"Preparing…\", Lupo says whether it's waiting for the microphone prompt or downloading the speech model, and how far along it is. On a Personal Hotspot, where that download can stall, it says so. You can cancel, or type your notes instead.\n## Fixed\n- **The tour no longer hides macOS's permission prompts** Prompts could open underneath the tour's dimmed screen and leave Lupo unresponsive.",
+  "notesMarkdown": "## New\n- **Tell us what you think** Send Feedback… in the menu takes a rating, a message or both, and comes straight to us. Thank you for using Lupo: what you tell us decides what we fix next.\n## Improved\n- **Sessions can't get lost** Lupo saves as you go. If it closes or crashes before Done, the session is in Session History the next time you open it, and quitting while recording asks first.\n- **Messages you can read** What to do after Done is no longer cut off in the panel.\n- **The panel comes to you** It opens on the screen your pointer is on, and checks that it's still there when you switch between fullscreen apps.\n## Fixed\n- **Changing microphones** Connecting or removing headphones mid-session no longer stops Lupo from hearing you. If it can't hear you, it says so.\n- **A full disk** One screenshot that can't be saved no longer takes the whole session with it.\n- **Removed means removed** Words you remove from the timeline are now silenced in the session's audio recording too.\n- Removing a line no longer deletes a note you typed on a capture while you were talking.",
   "releases": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-25",
+      "notes": [
+        "Tell us what you think: Send Feedback… in the menu takes a rating, a message or both, and comes straight to us. Thank you for using Lupo: what you tell us decides what we fix next.",
+        "Sessions can't get lost: Lupo saves as you go. If it closes or crashes before Done, the session is in Session History the next time you open it, and quitting while recording asks first.",
+        "Messages you can read: What to do after Done is no longer cut off in the panel.",
+        "The panel comes to you: It opens on the screen your pointer is on, and checks that it's still there when you switch between fullscreen apps.",
+        "Changing microphones: Connecting or removing headphones mid-session no longer stops Lupo from hearing you. If it can't hear you, it says so.",
+        "A full disk: One screenshot that can't be saved no longer takes the whole session with it.",
+        "Removed means removed: Words you remove from the timeline are now silenced in the session's audio recording too.",
+        "Removing a line no longer deletes a note you typed on a capture while you were talking."
+      ],
+      "notesMarkdown": "## New\n- **Tell us what you think** Send Feedback… in the menu takes a rating, a message or both, and comes straight to us. Thank you for using Lupo: what you tell us decides what we fix next.\n## Improved\n- **Sessions can't get lost** Lupo saves as you go. If it closes or crashes before Done, the session is in Session History the next time you open it, and quitting while recording asks first.\n- **Messages you can read** What to do after Done is no longer cut off in the panel.\n- **The panel comes to you** It opens on the screen your pointer is on, and checks that it's still there when you switch between fullscreen apps.\n## Fixed\n- **Changing microphones** Connecting or removing headphones mid-session no longer stops Lupo from hearing you. If it can't hear you, it says so.\n- **A full disk** One screenshot that can't be saved no longer takes the whole session with it.\n- **Removed means removed** Words you remove from the timeline are now silenced in the session's audio recording too.\n- Removing a line no longer deletes a note you typed on a capture while you were talking."
+    },
     {
       "version": "0.1.3",
       "date": "2026-10-26",
